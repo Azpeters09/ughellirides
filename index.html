@@ -262,14 +262,14 @@
   .f-bottom { border-top:1px solid rgba(255,255,255,.09); padding-top:26px; font-size:12.5px; text-align:center; }
   .f-bottom a { display:inline; color:#E4C87E; }
 
-  .opay-btn {
+  .moniepoint-btn {
     display: inline-flex; align-items: center; gap: 8px; text-decoration: none;
     background: #008000; color: #fff;
     font-weight: 600; font-size: 14px;
     padding: 12px 24px; border-radius: 100px;
     transition: background .2s ease;
   }
-  .opay-btn:hover { background: #006600; transform: translateY(-1px); }
+  .moniepoint-btn:hover { background: #006600; transform: translateY(-1px); }
 
 
 
@@ -702,15 +702,16 @@ document.addEventListener('click', function (e) {
 
 
     <script>
-    function initializeOpayPayment() {
-      const amount = 5000;  // Default amount in kobo/pisa
-      const phone = "%s";
-      const reference = "BK-\${new Date().getTime()}";
-      
-      fetch('/api/payments/opay/initialize', {
+    function initializeMoniepointPayment() {
+      const amount = 5000;  // Default amount in NGN
+      const customerName = "%s";
+      const customerEmail = "";
+      const reference = "BK-" + new Date().getTime();
+
+      fetch('/api/payments/moniepoint/initialize', {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify({ amount, phone, reference })
+        body: JSON.stringify({ amount, customerName, customerEmail, reference })
       })
       .then(response => response.json())
       .then(data => {
